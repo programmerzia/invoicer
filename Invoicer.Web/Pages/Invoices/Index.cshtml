@@ -1,0 +1,36 @@
+@page
+@model Invoicer.Web.Pages.Invoices.IndexModel
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Invoices</h3>
+  <a class="btn btn-primary" href="/Invoices/Create">New Invoice</a>
+  </div>
+
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Number</th>
+      <th>Date</th>
+      <th>Total</th>
+      <th>Status</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+  @foreach (var x in Model.Items)
+  {
+    <tr>
+      <td>@x.InvoiceNumber</td>
+      <td>@x.InvoiceDate.ToString("yyyy-MM-dd")</td>
+      <td>@x.Total.ToString("N2")</td>
+      <td>@x.Status</td>
+      <td class="text-end">
+        <a class="btn btn-sm btn-outline-secondary" href="/Invoices/Details?id=@x.Id">Details</a>
+        <a class="btn btn-sm btn-outline-primary" href="/Invoices/Edit?id=@x.Id">Edit</a>
+        <a class="btn btn-sm btn-outline-success" href="/Invoices/Pdf?id=@x.Id">PDF</a>
+      </td>
+    </tr>
+  }
+  </tbody>
+</table>
+
